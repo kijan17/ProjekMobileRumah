@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.dzaki_3tia.databinding.ActivityHomeBinding
+import com.example.dzaki_3tia.catatan.CatatanFragment
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
@@ -31,6 +32,7 @@ class HomeActivity : AppCompatActivity() {
             when (it.itemId) {
                 R.id.nav_home -> { replaceFragment(HomeFragment()); true }
                 R.id.nav_cari -> { replaceFragment(CariFragment()); true }
+                R.id.nav_catatan -> { replaceFragment(CatatanFragment()); true }
                 R.id.nav_profil -> { replaceFragment(ProfilFragment()); true }
                 else -> false
             }
