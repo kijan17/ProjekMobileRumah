@@ -77,10 +77,11 @@ class InfoKotaFormActivity : AppCompatActivity() {
                         ).show()
                     }
                 } catch (e: Exception) {
+                    e.printStackTrace()
                     Toast.makeText(
                         this@InfoKotaFormActivity,
-                        "Koneksi gagal",
-                        Toast.LENGTH_SHORT
+                        "${e.javaClass.simpleName}: ${e.message}",
+                        Toast.LENGTH_LONG
                     ).show()
                 }
                 binding.btnSaveInfo.isEnabled = true

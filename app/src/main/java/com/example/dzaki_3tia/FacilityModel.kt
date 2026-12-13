@@ -6,5 +6,6 @@ data class FacilityModel(
     val deskripsi: String,
     val imageUrl: String,
     val telepon: String,
-    val webUrl: String
+    val webUrl: String,
+    val lokasiMaps: String
 )

@@ -8,13 +8,17 @@ import com.example.dzaki_3tia.databinding.ItemFacilityBinding
 
 class FacilityAdapter(
     private var facilityList: List<FacilityModel>,
-    private val onItemClick: (FacilityModel) -> Unit
+    private val onItemClick: (FacilityModel) -> Unit,
+    private val onMapsClick: (FacilityModel) -> Unit
 ) : RecyclerView.Adapter<FacilityAdapter.FacilityViewHolder>() {
 
-    inner class FacilityViewHolder(val binding: ItemFacilityBinding) : RecyclerView.ViewHolder(binding.root)
+    inner class FacilityViewHolder(val binding: ItemFacilityBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FacilityViewHolder {
-        val binding = ItemFacilityBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = ItemFacilityBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
+        )
         return FacilityViewHolder(binding)
     }
 
@@ -24,16 +28,18 @@ class FacilityAdapter(
             tvNama.text = item.nama
             tvKategori.text = item.kategori
             tvDeskripsi.text = item.deskripsi
-            // Load gambar pakai Glide
-            Glide.with(holder.itemView.context).load(item.imageUrl).into(imgFacility)
+
+            Glide.with(holder.itemView.context)
+                .load(item.imageUrl)
+                .into(imgFacility)
 
             root.setOnClickListener { onItemClick(item) }
+            btnMaps.setOnClickListener { onMapsClick(item) }
         }
     }
 
     override fun getItemCount(): Int = facilityList.size
 
-    // Fungsi tambahan untuk mengupdate list saat difilter
     fun updateData(newList: List<FacilityModel>) {
         facilityList = newList
         notifyDataSetChanged()
