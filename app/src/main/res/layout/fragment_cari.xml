@@ -1,43 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F5F5">
+    android:background="@color/civika_bg">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/civika_teal"
+        app:title="Direktori Fasilitas"
+        app:titleTextColor="@color/white" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="8dp"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp"
         android:scrollbars="none">
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupKategori"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSemua"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Semua"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
-                android:checked="true"/>
+                android:checked="true"
+                android:text="Semua" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipKesehatan"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Kesehatan"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
+                android:text="Kesehatan" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipKeamanan"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Keamanan"
-                style="@style/Widget.MaterialComponents.Chip.Choice"/>
+                android:text="Keamanan" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipLayananPublik"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Layanan Publik" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTransportasi"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Transportasi/Umum" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -45,5 +73,6 @@
         android:id="@+id/rvFasilitas"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="8dp"/>
+        android:clipToPadding="false"
+        android:padding="8dp" />
 </LinearLayout>

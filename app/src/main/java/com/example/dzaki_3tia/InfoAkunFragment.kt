@@ -21,7 +21,8 @@ class InfoAkunFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-        val username = sharedPref.getString("username", "Dzaki")
+        val username = sharedPref.getString("username", "Warga")
+            ?.takeIf { it.isNotBlank() } ?: "Warga"
 
         val tvUsername = view.findViewById<TextView>(R.id.tvUsernameInfo)
         tvUsername.text = "Username Aktif: $username"

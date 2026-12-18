@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.dzaki_3tia.databinding.FragmentProfilBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
 
 class ProfilFragment : Fragment() {
@@ -23,19 +24,31 @@ class ProfilFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val username = sharedPref.getString("username", "Warga")
+            ?.takeIf { it.isNotBlank() } ?: "Warga"
 
-        // 1. Aksi Tombol Logout (Hapus session login agar kembali ke halaman Login)
+        // 1. Tampilkan nama pengguna dinamis sesuai sesi login
+        binding.tvNamaProfil.text = username
+
+        // 2. Aksi Tombol Logout dengan dialog konfirmasi
         binding.btnLogout.setOnClickListener {
-            sharedPref.edit().clear().apply()
-            startActivity(Intent(requireContext(), LoginActivity::class.java))
-            requireActivity().finish()
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Konfirmasi Logout")
+                .setMessage("Apakah Anda yakin ingin keluar dari akun $username?")
+                .setNegativeButton("Batal", null)
+                .setPositiveButton("Logout") { _, _ ->
+                    sharedPref.edit().clear().apply()
+                    startActivity(Intent(requireContext(), LoginActivity::class.java))
+                    requireActivity().finish()
+                }
+                .show()
         }
 
-        // 2. Pasang Adapter ViewPager
+        // 3. Pasang Adapter ViewPager
         val tabsAdapter = ProfilTabsAdapter(this)
         binding.viewPagerProfil.adapter = tabsAdapter
 
-        // 3. Hubungkan TabLayout & ViewPager2 (Sesuai Modul P10)
+        // 4. Hubungkan TabLayout & ViewPager2 (Sesuai Modul P10)
         TabLayoutMediator(binding.tabLayoutProfil, binding.viewPagerProfil) { tab, position ->
             when (position) {
                 0 -> {

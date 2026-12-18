@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F5F5">
+    android:background="@color/civika_bg">
 
     <!-- Header Profil & Tombol Logout -->
     <LinearLayout
@@ -13,31 +13,43 @@
         android:orientation="vertical"
         android:padding="24dp"
         android:gravity="center"
-        android:background="#0097A7">
+        android:background="@color/civika_teal">
 
         <ImageView
             android:layout_width="80dp"
             android:layout_height="80dp"
+            android:contentDescription="Foto profil pengguna"
             android:src="@drawable/ic_profile"
             app:tint="@color/white" />
 
         <TextView
+            android:id="@+id/tvNamaProfil"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="M. Dzaki Farizan"
+            android:layout_marginTop="8dp"
+            android:text="Warga"
             android:textColor="@color/white"
             android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginTop="8dp"/>
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPeranProfil"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Warga Kota Pekanbaru"
+            android:textColor="@color/civika_teal_soft"
+            android:textSize="13sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:text="Logout"
-            app:backgroundTint="#D32F2F"
-            app:cornerRadius="8dp"
-            android:layout_marginTop="12dp"/>
+            android:textColor="@color/white"
+            app:backgroundTint="@color/civika_red"
+            app:cornerRadius="8dp" />
     </LinearLayout>
 
     <!-- TabLayout untuk Menu Bawahnya -->
@@ -45,10 +57,10 @@
         android:id="@+id/tabLayoutProfil"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:tabIndicatorColor="#0097A7"
-        app:tabSelectedTextColor="#0097A7"
-        app:tabTextColor="#757575"
-        android:background="@color/white"/>
+        android:background="@color/white"
+        app:tabIndicatorColor="@color/civika_teal"
+        app:tabSelectedTextColor="@color/civika_teal"
+        app:tabTextColor="@color/civika_slate" />
 
     <!-- ViewPager2 untuk isi Konten Tab -->
     <androidx.viewpager2.widget.ViewPager2

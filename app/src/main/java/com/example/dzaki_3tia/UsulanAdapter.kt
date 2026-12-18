@@ -1,9 +1,9 @@
 package com.example.dzaki_3tia
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.example.dzaki_3tia.databinding.ItemUsulanBinding
 
 class UsulanAdapter(
@@ -25,9 +25,9 @@ class UsulanAdapter(
             tvDeskripsiUsulan.text = item.deskripsi
             tvTanggalUsulan.text = item.tanggal
 
-            Glide.with(holder.itemView.context)
-                .load(item.imageUrl)
-                .into(imgUsulan)
+            iconContainer.setBackgroundColor(Color.parseColor(item.bgColorHex))
+            imgUsulan.setImageResource(item.iconResId)
+            imgUsulan.setColorFilter(Color.parseColor(item.tintColorHex))
 
             root.setOnClickListener { onItemClick(item) }
         }

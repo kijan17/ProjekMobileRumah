@@ -31,6 +31,9 @@ class FacilityAdapter(
 
             Glide.with(holder.itemView.context)
                 .load(item.imageUrl)
+                .placeholder(R.drawable.bg_facility_placeholder)
+                .error(R.drawable.bg_facility_placeholder)
+                .centerCrop()
                 .into(imgFacility)
 
             root.setOnClickListener { onItemClick(item) }

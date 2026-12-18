@@ -16,35 +16,77 @@ class CariFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var adapter: FacilityAdapter
 
-    // Data Master lengkap dengan Nomor Telepon, Web Resmi, dan Query Lokasi Google Maps
+    // Data Master 10 Fasilitas Publik Asli Kota Pekanbaru (4 Kategori Terverifikasi)
     private val allData = listOf(
         FacilityModel(
-            "RSUD Arifin Achmad", "Kesehatan",
-            "Jl. Diponegoro No.2, Pekanbaru (Buka 24 Jam)",
-            "https://picsum.photos/seed/rsud/400/300",
-            "076121618", "https://rsudarifinachmad.riau.go.id",
-            "RSUD Arifin Achmad Pekanbaru"
+            "RSUD Arifin Achmad Provinsi Riau", "Kesehatan",
+            "Jl. Diponegoro No. 2, Sumahilang, Pekanbaru Kota, Pekanbaru 28156",
+            "https://smarttourism.pekanbaru.go.id/storage/destinations/17733-rsud-arifin-achmad.jpg",
+            "076121618", "https://sirs.kemkes.go.id/fo/home/profile_rs/1471011",
+            "RSUD Arifin Achmad Provinsi Riau Pekanbaru"
         ),
         FacilityModel(
-            "Puskesmas Rumbai", "Kesehatan",
-            "Jl. Sekolah No.54, Meranti Pandak, Rumbai",
-            "https://picsum.photos/seed/puskes/400/300",
-            "076151015", "https://dinkes.pekanbaru.go.id",
-            "Puskesmas Rumbai Pekanbaru"
+            "RS Awal Bros Sudirman Pekanbaru", "Kesehatan",
+            "Jl. Jend. Sudirman No. 117, Tengkerang Selatan, Bukit Raya, Pekanbaru 28282",
+            "https://awalbros.com/storage/static/logo-our-hospital/rs-awal-bros-pekanbaru.jpeg",
+            "1500088", "https://awalbros.com/our-hospitals/rs-awal-bros-pekanbaru",
+            "RS Awal Bros Sudirman Pekanbaru"
+        ),
+        FacilityModel(
+            "Eka Hospital Pekanbaru", "Kesehatan",
+            "Jl. Ir. Soekarno-Hatta KM 6.5, Tangkerang Barat, Marpoyan Damai, Pekanbaru 28282",
+            "https://medicastore.com/images/faskes/RUMAH-SAKIT-EKA-PEKANBARU-MEDICASTORE.jpg",
+            "07616989999", "https://www.ekahospital.com/hospital/eka-hospital-pekanbaru",
+            "Eka Hospital Pekanbaru"
         ),
         FacilityModel(
             "Polresta Pekanbaru", "Keamanan",
-            "Jl. Jend. Ahmad Yani No.11, Pekanbaru",
-            "https://picsum.photos/seed/polres/400/300",
-            "110", "https://polrestapekanbaru.com",
-            "Polresta Pekanbaru"
+            "Jl. Jend. Ahmad Yani No. 11, Sago, Senapelan, Pekanbaru 28151",
+            "https://www.polrestapekanbaru.com/foto/gambar/8/wide-foto-kantor-polresta-pekanbaru-k2ykltdusk.jpg",
+            "076121110", "https://www.polrestapekanbaru.com/",
+            "Polresta Pekanbaru Jl Ahmad Yani"
         ),
         FacilityModel(
-            "Pemadam Kebakaran Kota", "Keamanan",
-            "Jl. Cempaka No.31, Sukajadi, Pekanbaru",
-            "https://picsum.photos/seed/damkar/400/300",
-            "113", "https://pekanbaru.go.id",
-            "Dinas Pemadam Kebakaran dan Penyelamatan Kota Pekanbaru"
+            "Dinas Damkar & Penyelamatan Pekanbaru", "Keamanan",
+            "Jl. Cempaka No. 31A, Pulau Karomah, Sukajadi, Pekanbaru 28127",
+            "https://www.riauonline.co.id/foto/bank/images2/Mobil-Damkar-baru.jpg",
+            "076122382", "https://www.pekanbaru.go.id/",
+            "Dinas Pemadam Kebakaran dan Penyelamatan Kota Pekanbaru Jl Cempaka"
+        ),
+        FacilityModel(
+            "Mal Pelayanan Publik (MPP) Pekanbaru", "Layanan Publik",
+            "Jl. Jend. Sudirman No. 464, Jadirejo, Sukajadi, Pekanbaru 28121",
+            "https://mpp.pekanbaru.go.id/assets/images/bg_mpp.jpg",
+            "076128262", "https://mpp.pekanbaru.go.id/",
+            "Mal Pelayanan Publik Kota Pekanbaru"
+        ),
+        FacilityModel(
+            "Disdukcapil Kota Pekanbaru", "Layanan Publik",
+            "Jl. Jend. Sudirman No. 464 (Komplek MPP), Jadirejo, Sukajadi, Pekanbaru 28121",
+            "https://www.riaunews.com/wp-content/uploads/2026/05/Kantor-Disdukcapil-Pekanbaru.jpg",
+            "082172852183", "https://disdukcapil.pekanbaru.go.id/",
+            "Disdukcapil Kota Pekanbaru"
+        ),
+        FacilityModel(
+            "Bandara Internasional SSK II Pekanbaru", "Transportasi/Umum",
+            "Jl. Bandara SSK II, Maharatu, Marpoyan Damai, Pekanbaru 28288",
+            "https://upload.wikimedia.org/wikipedia/commons/8/84/Sultan_Syarif_Kasim_II_International_Airport_Riau.JPG",
+            "0761674694", "https://www.sultansyarifkasim2-airport.com/",
+            "Bandara Internasional Sultan Syarif Kasim II Pekanbaru"
+        ),
+        FacilityModel(
+            "Terminal Bandar Raya Payung Sekaki (BRPS)", "Transportasi/Umum",
+            "Jl. Tuanku Tambusai, Labuh Baru Barat, Payung Sekaki, Pekanbaru 28292",
+            "https://hubdat.kemenhub.go.id/media/original_images/WhatsApp_Image_2022-11-14_at_10.13.38.jpeg",
+            "081703180000", "https://hubdat.kemenhub.go.id/id/bptd/riau/satuan-pelayanan/tta-brs/",
+            "Terminal Bandar Raya Payung Sekaki Pekanbaru"
+        ),
+        FacilityModel(
+            "Perpustakaan Soeman HS Pekanbaru", "Transportasi/Umum",
+            "Jl. Jend. Sudirman No. 462, Jadirejo, Sukajadi, Pekanbaru 28126",
+            "https://asset.kompas.com/crops/4gy7gY0ms7ZlIPYkgs1gjq-8Cp4=/160x56:800x483/1200x800/data/photo/2021/09/13/613e32a7d7e0f.jpg",
+            "076126613", "https://dipersip.riau.go.id/",
+            "Perpustakaan Soeman HS Pekanbaru"
         )
     )
 
@@ -87,11 +129,13 @@ class CariFragment : Fragment() {
         binding.rvFasilitas.layoutManager = LinearLayoutManager(requireContext())
         binding.rvFasilitas.adapter = adapter
 
-        // Filter ChipGroup
-        binding.chipGroupKategori.setOnCheckedChangeListener { _, checkedId ->
-            val filteredList = when (checkedId) {
+        // Filter ChipGroup (4 kategori + Semua)
+        binding.chipGroupKategori.setOnCheckedStateChangeListener { _, checkedIds ->
+            val filteredList = when (checkedIds.firstOrNull()) {
                 R.id.chipKesehatan -> allData.filter { it.kategori == "Kesehatan" }
                 R.id.chipKeamanan -> allData.filter { it.kategori == "Keamanan" }
+                R.id.chipLayananPublik -> allData.filter { it.kategori == "Layanan Publik" }
+                R.id.chipTransportasi -> allData.filter { it.kategori == "Transportasi/Umum" }
                 else -> allData
             }
             adapter.updateData(filteredList)

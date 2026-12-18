@@ -11,7 +11,7 @@
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/civika_teal"
-        app:title="Kontak  Catatan Pribadi"
+        app:title="Kontak &amp; Catatan Pribadi"
         app:titleTextColor="@color/white"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -24,32 +24,40 @@ class UsulanFragment : Fragment() {
 
         val listKontakPenting = listOf(
             UsulanModel(
-                "Call Center Darurat 112",
-                "Layanan panggilan darurat terpadu bebas pulsa Pemerintah Kota Pekanbaru.",
-                "TELEPON: 112",
-                "https://picsum.photos/seed/cc112/400/300",
-                "tel:112"
+                judul = "Call Center Darurat 112",
+                deskripsi = "Layanan panggilan darurat terpadu bebas pulsa 24 jam Pemerintah Kota Pekanbaru.",
+                tanggal = "TELEPON: 112",
+                iconResId = R.drawable.ic_kontak_darurat,
+                bgColorHex = "#FEE2E2",
+                tintColorHex = "#DC2626",
+                actionUrl = "tel:112"
             ),
             UsulanModel(
-                "SAR / Basarnas Pekanbaru",
-                "Bantuan pencarian dan pertolongan bencana darurat.",
-                "TELEPON: 115",
-                "https://picsum.photos/seed/sar/400/300",
-                "tel:115"
+                judul = "Basarnas / SAR Pekanbaru",
+                deskripsi = "Bantuan pencarian dan pertolongan bencana darurat wilayah Riau (Kantor SAR Pekanbaru).",
+                tanggal = "TELEPON: 115",
+                iconResId = R.drawable.ic_kontak_sar,
+                bgColorHex = "#FEF3C7",
+                tintColorHex = "#D97706",
+                actionUrl = "tel:115"
             ),
             UsulanModel(
-                "Dinas Kesehatan Pekanbaru",
-                "Portal informasi layanan kesehatan masyarakat dan puskesmas.",
-                "WEB: dinkes.pekanbaru.go.id",
-                "https://picsum.photos/seed/dinkes/400/300",
-                "https://dinkes.pekanbaru.go.id"
+                judul = "Dinas Kesehatan Pekanbaru",
+                deskripsi = "Informasi layanan kesehatan masyarakat dan perizinan faskes Kota Pekanbaru.",
+                tanggal = "WEB: Layanan Dinkes (MPP)",
+                iconResId = R.drawable.ic_kontak_kesehatan,
+                bgColorHex = "#E6F4F1",
+                tintColorHex = "#008080",
+                actionUrl = "https://mpp.pekanbaru.go.id/layanan/QmRTN0FCSkNOYjNNM0lpaUUzMkhvQT09/Dinas_Kesehatan"
             ),
             UsulanModel(
-                "Dinas Dukcapil Pekanbaru",
-                "Layanan informasi administrasi kependudukan (KTP, KK, Akta).",
-                "WEB: disdukcapil.pekanbaru.go.id",
-                "https://picsum.photos/seed/dukcapil/400/300",
-                "https://disdukcapil.pekanbaru.go.id"
+                judul = "Dinas Dukcapil Pekanbaru",
+                deskripsi = "Portal resmi layanan administrasi kependudukan (KTP-el, KK, Akta, KIA).",
+                tanggal = "WEB: disdukcapil.pekanbaru.go.id",
+                iconResId = R.drawable.ic_kontak_dukcapil,
+                bgColorHex = "#DBEAFE",
+                tintColorHex = "#1D4ED8",
+                actionUrl = "https://disdukcapil.pekanbaru.go.id/"
             )
         )
 

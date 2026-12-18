@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
+    app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="12dp"
     app:cardElevation="2dp">
 
@@ -12,11 +13,21 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <ImageView
-            android:id="@+id/imgUsulan"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:scaleType="centerCrop" />
+        <FrameLayout
+            android:id="@+id/iconContainer"
+            android:layout_width="88dp"
+            android:layout_height="match_parent"
+            android:minHeight="104dp"
+            android:background="@color/civika_teal_soft">
+
+            <ImageView
+                android:id="@+id/imgUsulan"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:contentDescription="Ikon layanan"
+                android:scaleType="fitCenter" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -28,27 +39,28 @@
                 android:id="@+id/tvJudulUsulan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:textSize="16sp"
+                android:textColor="@color/civika_navy"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvDeskripsiUsulan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:maxLines="2"
+                android:layout_marginTop="4dp"
                 android:ellipsize="end"
-                android:textSize="12sp"
-                android:layout_marginTop="4dp"/>
+                android:maxLines="2"
+                android:textColor="@color/civika_slate"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tvTanggalUsulan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#0097A7"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:layout_marginTop="8dp"/>
+                android:layout_marginTop="8dp"
+                android:textColor="@color/civika_teal"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 </androidx.cardview.widget.CardView>
