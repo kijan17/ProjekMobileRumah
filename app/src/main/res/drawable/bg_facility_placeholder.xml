@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Latar belakang teal lembut khas CIVIKA -->
+    <path
+        android:fillColor="#E6F4F1"
+        android:pathData="M0,0h120v120h-120z" />
+
+    <!-- Lingkaran aksen halus di tengah -->
+    <path
+        android:fillColor="#CCEAE4"
+        android:pathData="M60,30A30,30 0 1,1 59.99,30Z" />
+
+    <!-- Ikon gedung/fasilitas publik di tengah -->
+    <path
+        android:fillColor="#008080"
+        android:pathData="M46,74V46h16v6h12v22H46zM50,70h4v-4h-4V70zM50,62h4v-4h-4V62zM50,54h4v-4h-4V54zM58,70h4v-4h-4V70zM58,62h4v-4h-4V62zM58,54h4v-4h-4V54zM66,70h4v-4h-4V70zM66,62h4v-4h-4V62z" />
+</vector>

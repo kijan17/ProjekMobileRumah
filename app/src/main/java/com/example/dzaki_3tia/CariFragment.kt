@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.dzaki_3tia.databinding.FragmentCariBinding
@@ -15,6 +16,9 @@ class CariFragment : Fragment() {
     private var _binding: FragmentCariBinding? = null
     private val binding get() = _binding!!
     private lateinit var adapter: FacilityAdapter
+
+    private var selectedKategori: String = "Semua"
+    private var currentQuery: String = ""
 
     // Data Master 10 Fasilitas Publik Asli Kota Pekanbaru (4 Kategori Terverifikasi)
     private val allData = listOf(
@@ -129,17 +133,36 @@ class CariFragment : Fragment() {
         binding.rvFasilitas.layoutManager = LinearLayoutManager(requireContext())
         binding.rvFasilitas.adapter = adapter
 
+        // Pencarian real-time berdasarkan nama, alamat, atau kategori
+        binding.etSearchFasilitas.addTextChangedListener { editable ->
+            currentQuery = editable?.toString()?.trim().orEmpty()
+            applyFilter()
+        }
+
         // Filter ChipGroup (4 kategori + Semua)
         binding.chipGroupKategori.setOnCheckedStateChangeListener { _, checkedIds ->
-            val filteredList = when (checkedIds.firstOrNull()) {
-                R.id.chipKesehatan -> allData.filter { it.kategori == "Kesehatan" }
-                R.id.chipKeamanan -> allData.filter { it.kategori == "Keamanan" }
-                R.id.chipLayananPublik -> allData.filter { it.kategori == "Layanan Publik" }
-                R.id.chipTransportasi -> allData.filter { it.kategori == "Transportasi/Umum" }
-                else -> allData
+            selectedKategori = when (checkedIds.firstOrNull()) {
+                R.id.chipKesehatan -> "Kesehatan"
+                R.id.chipKeamanan -> "Keamanan"
+                R.id.chipLayananPublik -> "Layanan Publik"
+                R.id.chipTransportasi -> "Transportasi/Umum"
+                else -> "Semua"
             }
-            adapter.updateData(filteredList)
+            applyFilter()
         }
+    }
+
+    private fun applyFilter() {
+        val filteredList = allData.filter { item ->
+            val matchKategori = selectedKategori == "Semua" || item.kategori == selectedKategori
+            val matchQuery = currentQuery.isEmpty() ||
+                    item.nama.contains(currentQuery, ignoreCase = true) ||
+                    item.deskripsi.contains(currentQuery, ignoreCase = true) ||
+                    item.kategori.contains(currentQuery, ignoreCase = true)
+            matchKategori && matchQuery
+        }
+        adapter.updateData(filteredList)
+        binding.tvEmptyCari.visibility = if (filteredList.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun bukaGoogleMaps(lokasi: String) {
@@ -153,7 +176,6 @@ class CariFragment : Fragment() {
         try {
             startActivity(chromeIntent)
         } catch (e: Exception) {
-            // Fallback jika Chrome tidak tersedia, buka lewat browser atau aplikasi peta default
             startActivity(Intent(Intent.ACTION_VIEW, mapUrl))
         }
     }
